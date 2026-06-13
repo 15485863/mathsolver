@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Math Tutor — Solve &amp; Check</title>
+
+<!-- KaTeX for pretty math rendering -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" />
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
+
+<!-- Markdown rendering -->
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+
+<link rel="stylesheet" href="style.css" />
+<script src="config.js?v=3"></script>
+</head>
+<body>
+  <header>
+    <h1>🧮 Math Tutor</h1>
+    <p class="tagline">Type a problem. It solves it. Or check your own answer and get hints — not spoilers.</p>
+    <button id="settingsToggle" class="ghost-btn" aria-label="Advanced settings">⚙️ Advanced</button>
+  </header>
+
+  <!-- Advanced / override panel -->
+  <section id="settings" class="card hidden">
+    <h2>Advanced — override the built-in key</h2>
+    <p class="hint">This app ships with a built-in key. You only need this if you want to use your <em>own</em> provider or key in this browser.</p>
+    <label>
+      Provider
+      <select id="provider">
+        <option value="gemini">Google Gemini</option>
+        <option value="claude">Anthropic Claude</option>
+      </select>
+    </label>
+
+    <label>
+      API key
+      <input id="apiKey" type="password" placeholder="Paste your key (stored only in this browser)" autocomplete="off" />
+    </label>
+
+    <label>
+      Model
+      <input id="model" type="text" placeholder="(optional override)" />
+    </label>
+
+    <p class="hint" id="keyHint"></p>
+
+    <div class="row">
+      <button id="saveSettings">Save override</button>
+      <button id="clearKey" class="ghost-btn">Reset to built-in</button>
+    </div>
+    <p class="fineprint">
+      An override is stored only in this browser's localStorage and sent directly to the provider.
+      "Reset to built-in" clears it and falls back to the key the app ships with.
+    </p>
+  </section>
+
+  <main>
+    <!-- Problem input -->
+    <section class="card">
+      <label for="problem"><strong>The problem</strong></label>
+      <textarea id="problem" rows="4" placeholder="e.g. Solve for x:  2x^2 - 8x + 6 = 0"></textarea>
+
+      <div class="row">
+        <button id="solveBtn">Solve it for me</button>
+      </div>
+    </section>
+
+    <!-- Solution output -->
+    <section id="solutionCard" class="card hidden">
+      <h2>Solution <span id="stepProgress" class="hint"></span></h2>
+      <div id="solution" class="output"></div>
+      <div class="row hidden" id="nextStepRow">
+        <button id="nextStepBtn">Next step ▸</button>
+        <button id="allStepsBtn" class="ghost-btn">Show all steps</button>
+      </div>
+    </section>
+
+    <!-- Check answer -->
+    <section class="card">
+      <label for="myAnswer"><strong>Or check your own answer</strong></label>
+      <input id="myAnswer" type="text" placeholder="e.g. x = 1 and x = 3" />
+      <div class="row">
+        <button id="checkBtn">Check my answer</button>
+      </div>
+      <p class="hint">If you're wrong, you'll get pointers — not the full answer.</p>
+    </section>
+
+    <!-- Check output -->
+    <section id="feedbackCard" class="card hidden">
+      <h2>Feedback</h2>
+      <div id="verdict" class="verdict"></div>
+      <div id="feedback" class="output"></div>
+      <div class="row hidden" id="hintRow">
+        <button id="nextHintBtn">Show another hint</button>
+      </div>
+      <div class="row hidden" id="revealRow">
+        <button id="revealBtn" class="ghost-btn">I give up — show the full solution</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Runs entirely in your browser. <a href="https://github.com" target="_blank" rel="noopener">Host it free on GitHub Pages.</a></p>
+  </footer>
+
+  <script src="app.js?v=3"></script>
+</body>
+</html>

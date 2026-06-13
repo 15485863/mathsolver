@@ -1,0 +1,6 @@
+# Local Cloudflare secrets — never commit
+.dev.vars
+
+# Wrangler / build artifacts
+.wrangler/
+node_modules/

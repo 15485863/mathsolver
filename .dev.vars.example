@@ -1,0 +1,16 @@
+# Local secrets for `wrangler pages dev` (Cloudflare Functions local testing).
+# Copy this file to `.dev.vars` (which is gitignored) and fill in your key.
+#
+#   cp .dev.vars.example .dev.vars
+#   npx wrangler pages dev . --compatibility-date=2024-01-01
+#
+# In production, set these in the Cloudflare dashboard instead
+# (Pages project → Settings → Environment variables), NOT in this file.
+
+GEMINI_API_KEY=your-gemini-key-here
+# PROVIDER=gemini
+# GEMINI_MODEL=gemini-2.5-flash
+
+# For Claude instead:
+# ANTHROPIC_API_KEY=your-anthropic-key-here
+# PROVIDER=claude
